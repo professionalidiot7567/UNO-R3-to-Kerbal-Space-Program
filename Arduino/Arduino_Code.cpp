@@ -1,3 +1,8 @@
+#include <IRremote.h>
+
+IRrecv recv(12);   
+decode_results results;     
+
 int SAS_BUTTON = 2; //t
 int RCS_BUTTON = 3; //r
 int GEAR_BUTTON = 5; // g
@@ -25,13 +30,13 @@ void setup() {
   pinMode(BLUE_LED, OUTPUT);
   pinMode(STAGE, INPUT_PULLUP);
   Serial.begin(9600);
+  recv.enableIRIn();
 }
 
 void led() {
   if (Serial.available() > 0) {
     pi_input = Serial.readStringUntil('\n');
     pi_input.trim();
-    Serial.println(pi_input);
     if(pi_input == "SAS:1") {
       digitalWrite(RED_LED, HIGH);
     }
@@ -45,6 +50,32 @@ void led() {
       digitalWrite(BLUE_LED, LOW);
    }
  }
+}
+ 
+void signal(){
+  if (recv.decode(&results) == true) {
+    recv.resume();
+
+    if(results.value == (16753245)) {
+      Serial.println("REMOTE_POWER");
+    }
+    
+    if(results.value == (16720605)) {
+      Serial.println("REMOTE_REWIND");
+    }
+   if(results.value == (16736925)) {
+      Serial.println("REMOTE_VOLUP");
+    }
+   if(results.value == (16712445)) {
+      Serial.println("REMOTE_PAUSE");
+    }
+    if(results.value == (16769565)) {
+      Serial.println("REMOTE_FUNC");
+    }
+    if(results.value == (16761405)) {
+      Serial.println("REMOTE_FORWARD");
+    }
+  }
 }
 
 void loop() {
@@ -80,5 +111,5 @@ void loop() {
     buttonLast = buttonCurrent;
   }
   led();
+  signal();
 }
-
