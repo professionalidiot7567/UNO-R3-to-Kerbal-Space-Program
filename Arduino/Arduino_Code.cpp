@@ -3,14 +3,15 @@ int RCS_BUTTON = 3; //r
 int GEAR_BUTTON = 5; // g
 int MAX_THROTTLE = 6; //technically i can use this to control; z
 int MIN_THROTTLE = 8; //x
-int RED_LED = 4; // three led controls are analog to prevent clutter on board with wires
-int GREEN_LED = 2;
-int BLUE_LED = 0;
-int YAW = 1;
-int PITCH = 5; //no roll : (
+int RED_LED = A4; // three led controls are analog to prevent clutter on board with wires
+int GREEN_LED = A2;
+int BLUE_LED = A0;
+int YAW = A1;
+int PITCH = A5; //no roll : (
 int STAGE = 10; // this is pressing down on joystick
 int buttonCurrent = HIGH;
 int buttonLast = HIGH;
+String pi_input;
 
 void setup() {
   // put your setup code here, to run once:
@@ -19,11 +20,31 @@ void setup() {
   pinMode(GEAR_BUTTON, INPUT_PULLUP);
   pinMode(MAX_THROTTLE, INPUT_PULLUP);
   pinMode(MIN_THROTTLE, INPUT_PULLUP);
-  pinMode(RED_LED, INPUT_PULLUP);
-  pinMode(GREEN_LED, INPUT_PULLUP);
-  pinMode(BLUE_LED, INPUT_PULLUP);
+  pinMode(RED_LED, OUTPUT);
+  pinMode(GREEN_LED, OUTPUT);
+  pinMode(BLUE_LED, OUTPUT);
   pinMode(STAGE, INPUT_PULLUP);
   Serial.begin(9600);
+}
+
+void led() {
+  if (Serial.available() > 0) {
+    pi_input = Serial.readStringUntil('\n');
+    pi_input.trim();
+    Serial.println(pi_input);
+    if(pi_input == "SAS:1") {
+      digitalWrite(RED_LED, HIGH);
+    }
+    if(pi_input == "SAS:0") {
+      digitalWrite(RED_LED, LOW);
+   }
+   if(pi_input == "STAGE:1") {
+      digitalWrite(BLUE_LED, HIGH);
+    }
+    if(pi_input == "STAGE:0") {
+      digitalWrite(BLUE_LED, LOW);
+   }
+ }
 }
 
 void loop() {
@@ -58,4 +79,6 @@ void loop() {
     }
     buttonLast = buttonCurrent;
   }
+  led();
 }
+
