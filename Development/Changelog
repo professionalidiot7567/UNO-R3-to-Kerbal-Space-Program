@@ -1,3 +1,6 @@
+v1.3
+- Added remote control for SAS (redundant), time warp, and map view (more controls to come)
+
 v1.2
 - Added two way serial communication from Pi to Arduino
 - Added LED toggle on SAS toggle, and LED flash on staging event
