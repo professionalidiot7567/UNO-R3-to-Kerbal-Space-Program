@@ -1,3 +1,7 @@
+v1.2
+- Added two way serial communication from Pi to Arduino
+- Added LED toggle on SAS toggle, and LED flash on staging event
+
 v1.1
 - Formatting edits
 - Stopped myself from LEAKING MY IP!
