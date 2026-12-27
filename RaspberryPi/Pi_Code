@@ -1,61 +1,79 @@
-int SAS_BUTTON = 2; //t
-int RCS_BUTTON = 3; //r
-int GEAR_BUTTON = 5; // g
-int MAX_THROTTLE = 6; //technically i can use this to control; z
-int MIN_THROTTLE = 8; //x
-int RED_LED = 4; // three led controls are analog to prevent clutter on board with wires
-int GREEN_LED = 2;
-int BLUE_LED = 0;
-int YAW = 1;
-int PITCH = 5; //no roll : (
-int STAGE = 10; // this is pressing down on joystick
-int buttonCurrent = HIGH;
-int buttonLast = HIGH;
+import serial
+import krpc
+import time
 
-void setup() {
-  // put your setup code here, to run once:
-  pinMode(SAS_BUTTON, INPUT_PULLUP);
-  pinMode(RCS_BUTTON, INPUT_PULLUP);
-  pinMode(GEAR_BUTTON, INPUT_PULLUP);
-  pinMode(MAX_THROTTLE, INPUT_PULLUP);
-  pinMode(MIN_THROTTLE, INPUT_PULLUP);
-  pinMode(RED_LED, INPUT_PULLUP);
-  pinMode(GREEN_LED, INPUT_PULLUP);
-  pinMode(BLUE_LED, INPUT_PULLUP);
-  pinMode(STAGE, INPUT_PULLUP);
-  Serial.begin(9600);
-}
+placeholder = 0
+message = 0
+sas_state = 0
+rcs_state = 0
+gear_state = 0
+connection = serial.Serial("/dev/ttyACM1", 9600)
+pitch_normal = 0.0
+yaw_normal = 0.0
+pitchval = 0
+yawval = 0
 
-void loop() {
-  buttonCurrent = digitalRead(STAGE);
-  // put your main code here, to run repeatedly:
-  if (digitalRead(SAS_BUTTON) == LOW) {
-    Serial.println("SAS_BUTTON");
-  }
-  if (digitalRead(RCS_BUTTON) == LOW) {
-    Serial.println("RCS_BUTTON");
-  }
-  if (digitalRead(GEAR_BUTTON) == LOW) {
-    Serial.println("GEAR_BUTTON");
-  }
-  if (digitalRead(MAX_THROTTLE) == LOW) {
-    Serial.println("MAX_THROTTLE");
-  }
-  if (digitalRead(MIN_THROTTLE) == LOW) {
-    Serial.println("MIN_THROTTLE");
-  }
-  if(analogRead(YAW) < 476 || analogRead(YAW) > 556) {
-      Serial.println(("yaw:"));
-    Serial.println(analogRead(YAW));
-  }
-  if(analogRead(PITCH) < 476 || analogRead(PITCH) > 556) {
-    Serial.println(("pitch:"));
-    Serial.println(analogRead(PITCH));
-  }
-  if (buttonCurrent != buttonLast) {
-    if (buttonCurrent == LOW && buttonLast == HIGH) {
-          Serial.println("STAGE");
-    }
-    buttonLast = buttonCurrent;
-  }
-}
+conn = krpc.connect (
+    name = "Control Panel",
+    address = "192.168.4.57",
+    port=50000
+    
+)
+
+vessel = conn.space_center.active_vessel
+
+while True:
+    placeholder = connection.readline()
+    message = placeholder.decode().strip()
+    
+    if message == "SAS_BUTTON" and sas_state == False:
+        sas_state = True
+        print("SAS Command Recognized")
+        vessel.control.sas = True
+    elif message == "SAS_BUTTON" and sas_state == True:
+        vessel.control.sas = False
+        sas_state = False
+        
+    elif message == "RCS_BUTTON" and rcs_state == False:
+        rcs_state = True
+        print("RCS Command Recognized")
+        vessel.control.rcs = True
+    elif message == "RCS_BUTTON" and rcs_state == True:
+        vessel.control.rcs = False
+        rcs_state = False
+    
+    elif message == "GEAR_BUTTON" and gear_state == False:
+        gear_state = True
+        print("GEAR Command Recognized")
+        vessel.control.gear = True
+    elif message == "GEAR_BUTTON" and gear_state == True:
+        vessel.control.gear = False
+        gear_state = False
+        
+    elif message == "MAX_THROTTLE":
+        print("Max Throttle Command Recognized")
+        vessel.control.throttle = 1.0
+    elif message == "MIN_THROTTLE":
+        print("Min Throttle Command Recognized")
+        vessel.control.throttle = 0.0
+        
+    elif message == "STAGE":
+        print("Stage Command Recognized")
+        vessel.control.activate_next_stage()
+        
+        
+    elif message == "pitch:":
+        print("PITCH VALUE RECIEVED")
+        pitchval = int(connection.readline().decode().strip())
+        print("PITCH:", pitchval)
+        pitch_normal = (pitchval - 516)/507
+        vessel.control.pitch = pitch_normal
+        
+    elif message == "yaw:":
+        print("YAW VALUE RECIEVED")
+        yawval = int(connection.readline().decode().strip())
+        print("YAW:", yawval)
+        yaw_normal = (yawval - 516)/507
+        vessel.control.yaw = yaw_normal
+        
+       
