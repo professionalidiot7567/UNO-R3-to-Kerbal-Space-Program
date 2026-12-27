@@ -7,7 +7,7 @@ message = 0
 sas_state = 0
 rcs_state = 0
 gear_state = 0
-connection = serial.Serial("/dev/ttyACM1", 9600)
+connection = serial.Serial("/dev/ttyACM0", 9600)
 pitch_normal = 0.0
 yaw_normal = 0.0
 pitchval = 0
@@ -15,7 +15,7 @@ yawval = 0
 
 conn = krpc.connect (
     name = "Control Panel",
-    address = "//insert using kRPC",
+    address = "//INPUT IP ADDRESS",
     port=50000
     
 )
@@ -30,9 +30,11 @@ while True:
         sas_state = True
         print("SAS Command Recognized")
         vessel.control.sas = True
+        connection.write("SAS:1\n".encode())
     elif message == "SAS_BUTTON" and sas_state == True:
         vessel.control.sas = False
         sas_state = False
+        connection.write("SAS:0\n".encode())
         
     elif message == "RCS_BUTTON" and rcs_state == False:
         rcs_state = True
@@ -60,6 +62,9 @@ while True:
     elif message == "STAGE":
         print("Stage Command Recognized")
         vessel.control.activate_next_stage()
+        connection.write("STAGE:1\n".encode())
+    elif message != "STAGE":
+        connection.write("STAGE:0\n".encode())
         
         
     elif message == "pitch:":
@@ -76,4 +81,6 @@ while True:
         yaw_normal = (yawval - 516)/507
         vessel.control.yaw = yaw_normal
         
+        
+
        
