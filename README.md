@@ -1,5 +1,5 @@
 # UNO-R3-to-Kerbal-Space-Program
-Allows for control of KSP using UNO R3 buttons and a joystick, modded in game with kPRC v.0.9.0.
+Allows for control of KSP using UNO R3 buttons, a remote and a joystick, modded in game with kPRC v.0.9.0.
 
 **Requires:**
  - Raspberry Pi 5
@@ -17,6 +17,12 @@ Allows for control of KSP using UNO R3 buttons and a joystick, modded in game wi
 - Joystick X- Yaw
 - Joystick Y- Pitch
 - Joystick Press- Stage
+- Remote Power: SAS On
+- Remote Rewind: SAS Off
+- Remote Vol +: Map View
+- Remote Vol -: Automatic View
+- Remote Func/Stop: Time Warp Up
+- Remote Forward: Time Warp Down
 
 _The goal of this project is to reach a state where KSP can be fully controlled via an R3._
 
@@ -24,8 +30,6 @@ _The goal of this project is to reach a state where KSP can be fully controlled 
   - No roll control
   - No camera control
   - Throttle can only max/min
-  - No time warp
-  - No map view
 
 **Architecture:**
   - Arduino UNO R3: Reads physical buttons/joystick inputs
