@@ -7,6 +7,7 @@ Allows for control of KSP using UNO R3 buttons, a remote and a joystick, modded 
  - KSP v1.12.5 w/ kPRC v0.9.0 installed
  - R3 Compatable Buttons (5)
  - R3 Compatable Joystick (1)
+ - R3 Compatable IR Sensor and Remote (1)
 
 **Key binds are mapped as follows:**
 - Top Button: SAS Toggle
