@@ -9,14 +9,14 @@ Allows for control of KSP using UNO R3 buttons and a joystick, modded in game wi
  - R3 Compatable Joystick (1)
 
 **Key binds are mapped as follows:**
-Top Button: SAS Toggle
-Button 2: RCS Toggle
-Button 3: Gear Toggle
-Button 4: Max Throttle
-Bottom Button: Min Throttle
-Joystick X- Yaw
-Joystick Y- Pitch
-Joystick Press- Stage
+- Top Button: SAS Toggle
+- Button 2: RCS Toggle
+- Button 3: Gear Toggle
+- Button 4: Max Throttle
+- Bottom Button: Min Throttle
+- Joystick X- Yaw
+- Joystick Y- Pitch
+- Joystick Press- Stage
 
 _The goal of this project is to reach a state where KSP can be fully controlled via an R3._
 
