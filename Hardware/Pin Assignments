@@ -9,3 +9,4 @@ BLUE_LED = A0;   // CURRENTLY UNUSED IN THIS VERSION
 YAW = A1;
 PITCH = A5; //no roll : (
 STAGE = 10; // this is pressing down on joystick
+irSENSOR = 12
