@@ -21,6 +21,7 @@ Joystick Press- Stage
 _The goal of this project is to reach a state where KSP can be fully controlled via an R3._
 
 **Major current limitations:**
+  - No roll control
   - No camera control
   - Throttle can only max/min
   - No time warp
