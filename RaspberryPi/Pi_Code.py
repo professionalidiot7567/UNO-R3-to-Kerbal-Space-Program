@@ -15,7 +15,7 @@ yawval = 0
 
 conn = krpc.connect (
     name = "Control Panel",
-    address = "192.168.4.57",
+    address = "//insert using kRPC",
     port=50000
     
 )
