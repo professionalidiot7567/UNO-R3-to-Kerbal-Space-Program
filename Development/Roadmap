@@ -1,13 +1,13 @@
 Already Integrated
   - Arduino Inputs
-  - Raspberry Pi serial communication
+  - Raspberry Pi serial communication (two-way)
+  - LED's for staging and SAS
 
 In Progress
   - KSP Control Integration
 
 Planned
   - Roll control
-  - Use for LED
   - Throttle Control
   - Camera Control
   - Telemetry LCD
