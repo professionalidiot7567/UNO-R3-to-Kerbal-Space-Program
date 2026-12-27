@@ -31,3 +31,5 @@ _The goal of this project is to reach a state where KSP can be fully controlled 
   - Arduino UNO R3: Reads physical buttons/joystick inputs
   - Raspberry Pi 5: Runs Python program that processes serial input
   - PC: Runs Kerbal Space Program and kPRC
+
+_Note: Requires YOU to fill in your own IP address in Pi_Code.py once a kPRC server has been established_
