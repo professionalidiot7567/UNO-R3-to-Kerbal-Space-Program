@@ -15,7 +15,7 @@ yawval = 0
 
 conn = krpc.connect (
     name = "Control Panel",
-    address = "//INPUT IP ADDRESS",
+//    address = "insert IP address, //
     port=50000
     
 )
@@ -63,9 +63,7 @@ while True:
         print("Stage Command Recognized")
         vessel.control.activate_next_stage()
         connection.write("STAGE:1\n".encode())
-    elif message != "STAGE":
-        connection.write("STAGE:0\n".encode())
-        
+
         
     elif message == "pitch:":
         print("PITCH VALUE RECIEVED")
@@ -81,6 +79,24 @@ while True:
         yaw_normal = (yawval - 516)/507
         vessel.control.yaw = yaw_normal
         
+    elif message == "REMOTE_POWER":
+        vessel.control.sas = True
+    elif message == "REMOTE_REWIND":
+        vessel.control.sas = False
+    elif message == "REMOTE_VOLUP":
+        conn.space_center.camera.mode = conn.space_center.CameraMode.map
+    elif message == "REMOTE_PAUSE":
+        conn.space_center.camera.mode = conn.space_center.CameraMode.automatic
+    elif message == "REMOTE_FUNC":
+        conn.space_center.rails_warp_factor = min(conn.space_center.rails_warp_factor + 1, conn.space_center.maximum_rails_warp_factor)
+    elif message == "REMOTE_FORWARD":
+        conn.space_center.rails_warp_factor = max(conn.space_center.rails_warp_factor - 1, 0)
+       
+    else:
+        message != "STAGE"
+        connection.write("STAGE:0\n".encode())
         
 
-       
+        
+
+        
