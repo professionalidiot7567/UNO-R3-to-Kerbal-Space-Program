@@ -1,4 +1,3 @@
-Arduino -> Raspberry Pi = USB Connection
+Arduino <-> Raspberry Pi = USB Connection
 Raspberry Pi -> PC = WiFi
-Arduino Button Ground = GND
 Joystick/Sensor Power = 5V
