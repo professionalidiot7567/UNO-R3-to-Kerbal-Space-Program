@@ -1,3 +1,9 @@
+v2.0
+- Rewritten code
+- LED indicated removed
+- More remote control support
+- LCD that continuously prints apoapsis
+
 v1.3
 - Added remote control for SAS (redundant), time warp, and map view (more controls to come)
 
