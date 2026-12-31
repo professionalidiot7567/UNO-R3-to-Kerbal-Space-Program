@@ -1,4 +1,7 @@
 #include <IRremote.h>
+#include <LiquidCrystal.h>
+
+LiquidCrystal screen(7, 8, 9, 10, 11, 12);
 
 IRrecv recv(2);   
 decode_results results;  
@@ -10,13 +13,16 @@ int PITCH = A1;
 int buttonCurrent = HIGH;
 int buttonLast = HIGH;
 
-String pi_input;
+String incoming;
 
 
 void setup() {
   pinMode(STAGE, INPUT_PULLUP);
   Serial.begin(9600);
   recv.enableIRIn();
+
+  screen.begin(16, 2);
+  screen.print("Apoapsis");
 }
 
 void signal(){
@@ -62,6 +68,15 @@ void loop() {
     buttonLast = buttonCurrent;
   }
   signal();
-}
 
+  if (Serial.available() > 0) {
+    incoming = Serial.readStringUntil('\n');
+    incoming.trim();
+    
+    screen.setCursor(0, 1);
+    screen.print("                "); 
+    screen.setCursor(0, 1);
+    screen.print(incoming);
+  }
+}
 
